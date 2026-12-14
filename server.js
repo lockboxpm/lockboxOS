@@ -1,3 +1,25 @@
+import crypto from 'crypto';
+
+const rateBuckets = new Map();
+function checkRateLimit(key, maxPerMin) {
+    const now = Date.now();
+    const windowStart = now - 60_000;
+    const hits = (rateBuckets.get(key) || []).filter(t => t > windowStart);
+    if (hits.length >= maxPerMin) {
+        rateBuckets.set(key, hits);
+        return false;
+    }
+    hits.push(now);
+    rateBuckets.set(key, hits);
+    return true;
+}
+
+function safeEqualStr(a, b) {
+    const bufA = Buffer.from(String(a));
+    const bufB = Buffer.from(String(b));
+    if (bufA.length !== bufB.length) return false;
+    return crypto.timingSafeEqual(bufA, bufB);
+}
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -7,12 +29,68 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '10mb' }));
 
 // Serve static files from dist directory
 app.use(express.static(path.join(__dirname, 'dist')));
 
 // ============== API ROUTES ==============
+
+// Server-side Auth Verification (keeps admin/client credentials out of client JS bundle)
+app.post('/api/auth/login', (req, res) => {
+    const ip = req.ip || 'unknown';
+    if (!checkRateLimit(`auth:${ip}`, 10)) {
+        return res.status(429).json({ ok: false, error: 'Too many login attempts. Please wait a minute.' });
+    }
+    const u = String(req.body?.username || '').trim().toLowerCase();
+    const p = String(req.body?.password || '');
+    const adminUser = (process.env.ADMIN_USERNAME || 'admin').toLowerCase();
+    const adminPass = process.env.ADMIN_PASSWORD || '';
+    const clientUser = (process.env.CLIENT_USERNAME || 'client').toLowerCase();
+    const clientPass = process.env.CLIENT_PASSWORD || '';
+
+    if (adminPass && (u === adminUser || u === 'admin') && safeEqualStr(p, adminPass)) {
+        return res.json({ ok: true, role: 'admin', displayName: 'Nick Kraemer' });
+    }
+    if (clientPass && u === clientUser && safeEqualStr(p, clientPass)) {
+        return res.json({ ok: true, role: 'user', displayName: String(req.body?.username || 'client').trim() });
+    }
+    return res.status(401).json({ ok: false, error: 'Invalid credentials' });
+});
+
+// Server-side Gemini AI Proxy (keeps GEMINI_API_KEY strictly on backend)
+app.post('/api/ai/generate', async (req, res) => {
+    const ip = req.ip || 'unknown';
+    if (!checkRateLimit(`ai:${ip}`, 25)) {
+        return res.status(429).json({ error: 'Rate limit exceeded. Please try again shortly.' });
+    }
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+        return res.status(503).json({ error: 'AI service is not configured.' });
+    }
+    try {
+        const { contents, systemInstruction, useGoogleSearch } = req.body || {};
+        if (!contents) {
+            return res.status(400).json({ error: 'Missing contents' });
+        }
+        const { GoogleGenAI } = await import('@google/genai');
+        const ai = new GoogleGenAI({ apiKey });
+        const config = {};
+        if (systemInstruction) config.systemInstruction = String(systemInstruction);
+        if (useGoogleSearch) config.tools = [{ googleSearch: {} }];
+
+        const response = await ai.models.generateContent({
+            model: 'gemini-2.5-flash',
+            contents,
+            config: Object.keys(config).length ? config : undefined,
+        });
+        return res.json({ text: response.text || '' });
+    } catch (error) {
+        console.error('Gemini proxy error:', error?.message || error);
+        return res.status(502).json({ error: 'AI service temporarily unavailable.' });
+    }
+});
 
 // Printful API Proxy - Products List
 app.get('/api/printful/store/products', async (req, res) => {
@@ -458,6 +536,7 @@ app.get('*', (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`🚀 LockboxPM server running on port ${PORT}`);
+    console.log(`   GEMINI_API_KEY: ${process.env.GEMINI_API_KEY ? '✓ Set (server-only)' : '✗ Missing'}`);
     console.log(`   PRINTFUL_API_KEY: ${process.env.PRINTFUL_API_KEY ? '✓ Set' : '✗ Missing'}`);
     console.log(`   STRIPE_API_SECRET_KEY: ${process.env.STRIPE_API_SECRET_KEY ? '✓ Set' : '✗ Missing'}`);
     console.log(`   SMTP configured: ${process.env.SMTP_HOST ? '✓ Yes' : '✗ No'}`);

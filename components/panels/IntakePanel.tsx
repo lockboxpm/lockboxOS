@@ -4,6 +4,7 @@ import { PanelType } from '../../types';
 import { useData } from '../../contexts/DataContext';
 import { SERVICES } from '../../constants';
 import AuthModal from '../AuthModal';
+import { generateAiText } from '../../services/ai';
 
 interface IntakePanelProps {
     setActivePanel: (panel: PanelType) => void;
@@ -77,16 +78,10 @@ const IntakePanel: React.FC<IntakePanelProps> = ({ setActivePanel }) => {
     };
 
     const generatePlaybook = async () => {
-        if (!process.env.API_KEY) {
-            alert("API Key is missing.");
-            return;
-        }
-
         setStep('analysis');
         setIsProcessing(true);
 
         try {
-            const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
             // Build services catalog for AI context
             const servicesContext = SERVICES.map(s =>
@@ -166,12 +161,11 @@ const IntakePanel: React.FC<IntakePanelProps> = ({ setActivePanel }) => {
                 }
             }
 
-            const response = await ai.models.generateContent({
-                model: 'gemini-2.5-flash',
+            const responseText = await generateAiText({
                 contents: { parts: parts }
             });
 
-            const cleanHtml = response.text.replace(/```html/g, '').replace(/```/g, '');
+            const cleanHtml = responseText.replace(/```html/g, '').replace(/```/g, '');
             setPlaybookHtml(cleanHtml);
 
             // Save project to user's dashboard if logged in

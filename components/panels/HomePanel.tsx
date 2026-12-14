@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PanelType, Venture } from '../../types';
-import { GoogleGenAI } from "@google/genai";
+import { generateAiText } from "../../services/ai";
 import { useData } from '../../contexts/DataContext';
 
 interface HomePanelProps {
@@ -96,11 +96,9 @@ const VenturesSection: React.FC = () => {
     const hasScannedRef = useRef(false);
 
     const scanVenture = async (id: string, venture: Venture) => {
-        if (!process.env.API_KEY) return;
         if (venture.status === 'loaded' || venture.status === 'loading') return;
         updateVenture(id, { ...venture, status: 'loading' });
         try {
-            const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
             const prompt = `Analyze the website ${venture.url} for the company "${venture.name}".
             You are a web scraper. Visit the site using Google Search tools.
             Return a VALID JSON object (do not include markdown formatting) with:
@@ -110,13 +108,12 @@ const VenturesSection: React.FC = () => {
             - contact: Email address or phone number if visible.
             - logoUrl: Find a URL for their logo image.`;
 
-            const response = await ai.models.generateContent({
-                model: 'gemini-2.5-flash',
+            const responseText = await generateAiText({
                 contents: prompt,
-                config: { tools: [{ googleSearch: {} }] }
+                useGoogleSearch: true
             });
 
-            const cleanText = cleanJson(response.text);
+            const cleanText = cleanJson(responseText);
             const data = JSON.parse(cleanText);
             updateVenture(id, { ...venture, ...data, status: 'loaded' });
         } catch (e) {
@@ -127,7 +124,6 @@ const VenturesSection: React.FC = () => {
 
     useEffect(() => {
         if (hasScannedRef.current) return;
-        if (!process.env.API_KEY) return;
         hasScannedRef.current = true;
         ventures.forEach(v => {
             if (v.status === 'idle') {
@@ -370,27 +366,17 @@ Remember: You're gathering intake info to help Nick prepare for a productive cal
         }
 
         try {
-            if (!process.env.API_KEY) {
-                setMessages(prev => [...prev, { role: 'assistant', content: "I'm having trouble connecting. Please try the chat widget or schedule a call directly!" }]);
-                return;
-            }
-
-            const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
             // Build conversation history
             const conversationHistory = messages.map(m =>
                 `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`
             ).join('\n');
 
-            const response = await ai.models.generateContent({
-                model: 'gemini-2.5-flash',
+            const responseText = await generateAiText({
                 contents: `${conversationHistory}\nUser: ${text}\nAssistant:`,
-                config: {
-                    systemInstruction: systemPrompt
-                }
+                systemInstruction: systemPrompt
             });
 
-            const assistantMessage: ChatMessage = { role: 'assistant', content: response.text };
+            const assistantMessage: ChatMessage = { role: 'assistant', content: responseText };
             setMessages(prev => [...prev, assistantMessage]);
 
             // Update email summary with latest message

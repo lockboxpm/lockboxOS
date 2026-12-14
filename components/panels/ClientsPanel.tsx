@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Panel from '../Panel';
 import { useData } from '../../contexts/DataContext';
 import type { Client, ClientScannedData } from '../../types';
-import { GoogleGenAI, Type } from "@google/genai";
+import { generateAiText } from "../../services/ai";
 
 // Helper to strip markdown code blocks from JSON responses
 const cleanJson = (text: string) => {
@@ -213,15 +213,9 @@ const ClientsPanel: React.FC = () => {
     };
 
     const handleScan = async (index: number, client: Client) => {
-        if (!process.env.API_KEY) {
-            alert("API Key missing. Cannot scan.");
-            return;
-        }
-
         setScanningIndices(prev => [...prev, index]);
 
         try {
-            const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
             const prompt = `Search the web for "${client.name}" at url: ${client.url}. 
         Perform the following checks:
@@ -233,15 +227,12 @@ const ClientsPanel: React.FC = () => {
         Return a VALID JSON object (do not include markdown formatting) with the keys: 
         "summary", "logoUrl", "contacts", "status" (should be "Online" or "Reported Down"), "branding".`;
 
-            const response = await ai.models.generateContent({
-                model: 'gemini-2.5-flash',
+            const responseText = await generateAiText({
                 contents: prompt,
-                config: {
-                    tools: [{ googleSearch: {} }],
-                }
+                useGoogleSearch: true,
             });
 
-            const cleanText = cleanJson(response.text);
+            const cleanText = cleanJson(responseText);
             if (cleanText) {
                 const scannedData: ClientScannedData = JSON.parse(cleanText);
                 scannedData.lastScanned = new Date().toLocaleTimeString();

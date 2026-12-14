@@ -1,6 +1,9 @@
 node_modules
 .git
 .env
-.env.local
+.env.*
+*.pem
+*.key
 dist
 npm-debug.log*
+*.log

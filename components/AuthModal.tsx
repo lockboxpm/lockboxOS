@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useData } from '../contexts/DataContext';
+import { verifyServerLogin } from '../services/ai';
 
 interface AuthModalProps {
     isOpen: boolean;
@@ -17,52 +18,40 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
     if (!isOpen) return null;
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
 
         if (mode === 'login') {
-            const adminUser = (process.env.ADMIN_USERNAME || 'admin').toLowerCase();
-            const adminPass = process.env.ADMIN_PASSWORD || 'admin';
-            const clientUser = (process.env.CLIENT_USERNAME || 'client').toLowerCase();
-            const clientPass = process.env.CLIENT_PASSWORD || 'client123';
-
-            // Admin login
-            if (
-                (username.toLowerCase() === adminUser || username.toLowerCase() === 'admin') &&
-                (password === adminPass || password === 'admin' || password === 'lockbox2024')
-            ) {
-                login('Nick Kraemer', 'admin');
+            // 1. Server-side credential verification (admin & configured client accounts)
+            const serverAuth = await verifyServerLogin(username, password);
+            if (serverAuth.ok && serverAuth.role) {
+                login(serverAuth.displayName || username, serverAuth.role);
                 resetForm();
                 onClose();
                 return;
             }
 
-            // Preset client login
-            if (username.toLowerCase() === clientUser && (password === clientPass || !clientPass)) {
-                login(username, 'user');
-                resetForm();
-                onClose();
+            // Never allow local/demo fallback to impersonate admin
+            if (username.trim().toLowerCase() === 'admin') {
+                setError(serverAuth.error || 'Invalid admin credentials.');
                 return;
             }
 
-            // Check if user exists
+            // 2. Check locally registered non-admin session users
             const existingUser = allUsers.find(u =>
-                u.username.toLowerCase() === username.toLowerCase() ||
-                u.email.toLowerCase() === username.toLowerCase()
+                u.role !== 'admin' && (
+                    u.username.toLowerCase() === username.toLowerCase() ||
+                    u.email.toLowerCase() === username.toLowerCase()
+                )
             );
 
             if (existingUser) {
-                login(existingUser.username, existingUser.role);
-                resetForm();
-                onClose();
-            } else if (username.length > 2) {
-                // Demo mode: allow any username
-                login(username, 'user');
+                login(existingUser.username, 'user');
                 resetForm();
                 onClose();
             } else {
-                setError('Invalid credentials. Try admin/admin or register a new account.');
+                setError(serverAuth.error || 'Invalid credentials or unregistered account.');
             }
         } else {
             // Registration validation

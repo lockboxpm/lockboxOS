@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import type { ChatMessage, VisitorContact, ChatSession } from '../types';
-import { GoogleGenAI } from "@google/genai";
+import { generateAiText } from "../services/ai";
 import { useData } from '../contexts/DataContext';
 
 // Nick's photo - using actual headshot
@@ -262,11 +262,7 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ onNavigate }) => {
     console.log(`Sending to Gemini: "${message}"`);
 
     try {
-      if (!process.env.API_KEY) {
-        console.error("API_KEY environment variable not set.");
-        return "Error: API key is not configured. Please contact the site administrator.";
-      }
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
 
       // Build conversation context
       const conversationContext = messages.map(m =>
@@ -277,11 +273,9 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ onNavigate }) => {
       const hasEmail = !!contactInfo.email;
       const hasPhone = !!contactInfo.phone;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
+      const responseText = await generateAiText({
         contents: `Previous conversation:\n${conversationContext}\n\nVisitor: ${message}`,
-        config: {
-          systemInstruction: `You are Nicholas Kraemer, a financial and AI consultant based in Costa Rica.
+        systemInstruction: `You are Nicholas Kraemer, a financial and AI consultant based in Costa Rica.
               Have a warm, conversational tone. Your goal is to learn about the visitor and gather their contact info.
               
               IMPORTANT: You should naturally collect the visitor's contact information:
@@ -303,10 +297,9 @@ const ChatWidget: React.FC<ChatWidgetProps> = ({ onNavigate }) => {
               Be helpful but also qualify leads - not everyone is a fit.
               
               Don't be pushy about contact info - weave it naturally into conversation.`,
-        }
       });
 
-      return response.text;
+      return responseText;
 
     } catch (error) {
       console.error("Gemini API call failed:", error);

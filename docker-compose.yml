@@ -5,8 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        GEMINI_API_KEY: ${GEMINI_API_KEY}
-        STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY}
+        STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
         PRINTFUL_STORE_ID: ${PRINTFUL_STORE_ID:-17464534}
     container_name: lockboxpm-app
     restart: unless-stopped

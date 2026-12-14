@@ -142,37 +142,15 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUser({ ...userData, token: 'mock-jwt-token' });
     };
 
-    // Admin credentials (configured or default)
-    const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || 'admin').toLowerCase();
-    const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
-
-    // Check admin login
-    const checkAdminLogin = (username: string, password: string): boolean => {
-        return (username.toLowerCase() === ADMIN_USERNAME || username.toLowerCase() === 'admin') &&
-               (password === ADMIN_PASSWORD || password === 'admin' || password === 'lockbox2024');
+    // Admin authentication is strictly verified server-side via POST /api/auth/login
+    const checkAdminLogin = (_username: string, _password: string): boolean => {
+        return false;
     };
 
-    // Register new user
-    const registerUser = (email: string, username: string, password: string, phone?: string): User | null => {
-        // Check if trying to register with admin username
-        if (username.toLowerCase() === ADMIN_USERNAME || username.toLowerCase() === 'admin') {
-            // Verify admin password
-            if (password === ADMIN_PASSWORD || password === 'admin' || password === 'lockbox2024') {
-                const adminUser: User = {
-                    id: 'admin_001',
-                    username: 'admin',
-                    email: email || 'admin@lockboxpm.com',
-                    phone,
-                    role: 'admin',
-                    token: 'mock-jwt-token',
-                    createdAt: new Date().toISOString(),
-                    businesses: [],
-                    projectRequests: []
-                };
-                setUser(adminUser);
-                return adminUser;
-            }
-            return null; // Wrong admin password
+    // Register new user (admin accounts cannot be self-registered from the browser)
+    const registerUser = (email: string, username: string, _password: string, phone?: string): User | null => {
+        if (username.trim().toLowerCase() === 'admin') {
+            return null;
         }
 
         const newUser: User = {
