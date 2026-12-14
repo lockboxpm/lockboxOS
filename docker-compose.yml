@@ -18,6 +18,7 @@ services:
       - coolify
     labels:
       - caddy=lockboxpm.com, www.lockboxpm.com
+      - caddy.log=
       - caddy.encode=zstd gzip
       - caddy.reverse_proxy={{upstreams 3000}}
     healthcheck:
