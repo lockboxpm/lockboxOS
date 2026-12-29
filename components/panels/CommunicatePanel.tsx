@@ -1,154 +1,188 @@
 import React, { useState } from 'react';
-import Panel from '../Panel';
+import type { PanelType } from '../../types';
 
-type TabType = 'schedule' | 'contact';
+interface CommunicatePanelProps {
+  onNavigate?: (panel: PanelType) => void;
+}
 
-const CommunicatePanel: React.FC = () => {
-    const [activeTab, setActiveTab] = useState<TabType>('schedule');
+const CommunicatePanel: React.FC<CommunicatePanelProps> = ({ onNavigate }) => {
+  const [activeTab, setActiveTab] = useState<'schedule' | 'direct'>('schedule');
 
-    const tabs = [
-        {
-            id: 'schedule' as TabType,
-            label: 'Schedule',
-            icon: (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-            )
-        },
-        {
-            id: 'contact' as TabType,
-            label: 'Contact',
-            icon: (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-            )
-        },
-    ];
+  return (
+    <div className="c-editorial">
+      {/* Intro matching constant-site #contact */}
+      <section className="c-intro">
+        <div className="c-wrap">
+          <div className="c-tag">Contact Lockbox</div>
+          <h1>Start a conversation</h1>
+          <p className="c-lead">
+            Bring a workflow, a reporting problem or a question about your business. Choose how you’d like to begin.
+          </p>
+        </div>
+      </section>
 
-    return (
-        <Panel title="~/communicate">
-            <div className="space-y-6">
-                {/* Header */}
-                <div className="text-center">
-                    <h2 className="text-3xl font-bold text-slate-100 mb-2">Get in Touch</h2>
-                    <p className="text-slate-400">Schedule a discovery call or reach out directly</p>
-                </div>
-
-                {/* Tab Navigation */}
-                <div className="flex justify-center">
-                    <div className="inline-flex bg-slate-800/50 rounded-lg p-1 border border-slate-700/50">
-                        {tabs.map(tab => (
-                            <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
-                                className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                                    activeTab === tab.id
-                                        ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold'
-                                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-700/50'
-                                }`}
-                            >
-                                {tab.icon}
-                                {tab.label}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Tab Content */}
-                <div className="mt-6">
-                    {/* Schedule Tab */}
-                    {activeTab === 'schedule' && (
-                        <div className="space-y-6 max-w-4xl mx-auto text-center animate-fade-in">
-                            <div>
-                                <h3 className="text-xl font-semibold text-slate-100 mb-2">Schedule a Discovery Call</h3>
-                                <p className="text-slate-400 text-sm max-w-xl mx-auto">
-                                    Book a complimentary 15-minute discovery call to discuss your challenges, goals, and determine if my services are the right fit.
-                                </p>
-                            </div>
-                            <div className="bg-white border border-slate-700 rounded-lg overflow-hidden w-full shadow-xl">
-                                <iframe
-                                    src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ne_A_zPFE3uOvIixVmfjkqeg7q7G1qy0DK1hb7DcZgrNloHeJYeoCdrRPoV_2uxPbfzscreti?gv=true"
-                                    style={{ border: 0, width: '100%', height: '520px' }}
-                                    title="Schedule an Appointment"
-                                />
-                            </div>
-                            <p className="text-sm text-slate-500">
-                                My timezone: <span className="text-cyan-400 font-mono">America/Costa_Rica</span>
-                            </p>
-                        </div>
-                    )}
-
-                    {/* Contact Tab */}
-                    {activeTab === 'contact' && (
-                        <div className="max-w-2xl mx-auto space-y-6 animate-fade-in">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {/* Email */}
-                                <a href="mailto:nick+web@lockboxpm.com" className="glass-panel p-5 flex items-center gap-4 hover:border-cyan-500/30 transition-all group">
-                                    <div className="w-12 h-12 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <svg className="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div className="text-xs text-slate-500 uppercase tracking-wider">Email</div>
-                                        <div className="text-slate-200 font-medium">nick+web@lockboxpm.com</div>
-                                    </div>
-                                </a>
-
-                                {/* Phone */}
-                                <a href="tel:+17027204750" className="glass-panel p-5 flex items-center gap-4 hover:border-green-500/30 transition-all group">
-                                    <div className="w-12 h-12 rounded-lg bg-green-500/10 border border-green-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div className="text-xs text-slate-500 uppercase tracking-wider">Phone</div>
-                                        <div className="text-slate-200 font-medium">702-720-4750</div>
-                                    </div>
-                                </a>
-
-                                {/* LinkedIn */}
-                                <a href="https://linkedin.com/in/njkraemer/" target="_blank" rel="noopener noreferrer" className="glass-panel p-5 flex items-center gap-4 hover:border-blue-500/30 transition-all group">
-                                    <div className="w-12 h-12 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <svg className="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div className="text-xs text-slate-500 uppercase tracking-wider">LinkedIn</div>
-                                        <div className="text-slate-200 font-medium">linkedin.com/in/njkraemer</div>
-                                    </div>
-                                </a>
-
-                                {/* GitHub */}
-                                <a href="https://github.com/lockboxpm" target="_blank" rel="noopener noreferrer" className="glass-panel p-5 flex items-center gap-4 hover:border-slate-400/30 transition-all group">
-                                    <div className="w-12 h-12 rounded-lg bg-slate-500/10 border border-slate-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                        <svg className="w-5 h-5 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div className="text-xs text-slate-500 uppercase tracking-wider">GitHub</div>
-                                        <div className="text-slate-200 font-medium">github.com/lockboxpm</div>
-                                    </div>
-                                </a>
-                            </div>
-
-                            <div className="glass-panel p-5">
-                                <h4 className="text-sm font-semibold text-slate-200 mb-2">Confidentiality & Security</h4>
-                                <p className="text-sm text-slate-400">
-                                    I prioritize client confidentiality. All communications and shared documents are treated with the highest level of discretion and protected using industry-best practices.
-                                </p>
-                            </div>
-                        </div>
-                    )}
-                </div>
+      {/* Two Constant Entry Paths (Guided Intake vs Direct Contact) */}
+      <section className="c-block">
+        <div className="c-wrap">
+          <div className="c-item">
+            <div>
+              <small>Guided intake</small>
+              <h3>Build a project brief</h3>
             </div>
-        </Panel>
-    );
+            <div>
+              <p>
+                Walk through three short sections on your business, the bottleneck and your current tools to receive an immediate draft project plan and scope estimate.
+              </p>
+              {onNavigate ? (
+                <a
+                  href="/intake"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('intake');
+                  }}
+                  className="c-btn c-btn-dark"
+                >
+                  Open project intake
+                </a>
+              ) : (
+                <a href="/intake" className="c-btn c-btn-dark">
+                  Open project intake
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="c-item">
+            <div>
+              <small>Direct contact</small>
+              <h3>Talk to Nicholas</h3>
+            </div>
+            <div>
+              <p>
+                For an introduction, a partnership or a 15-minute discovery call to check fit, book directly on Nicholas’s calendar or use the contact details below. Keep passwords and confidential records out of your initial message.
+              </p>
+              <div className="inline-flex rounded-lg border border-[#ccd9d9] bg-[#f1f8f7] p-1 gap-1">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('schedule')}
+                  className={`px-4 py-2 rounded-md text-sm font-bold transition-colors ${
+                    activeTab === 'schedule'
+                      ? 'bg-[#102238] text-white'
+                      : 'text-[#465b69] hover:text-[#102238]'
+                  }`}
+                >
+                  Schedule 15-min call
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('direct')}
+                  className={`px-4 py-2 rounded-md text-sm font-bold transition-colors ${
+                    activeTab === 'direct'
+                      ? 'bg-[#102238] text-white'
+                      : 'text-[#465b69] hover:text-[#102238]'
+                  }`}
+                >
+                  Email, phone &amp; profiles
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Active Contact Area */}
+      <section className="c-block c-soft">
+        <div className="c-wrap">
+          {activeTab === 'schedule' ? (
+            <div className="max-w-4xl mx-auto">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
+                <div>
+                  <div className="c-tag">Discovery calendar</div>
+                  <h2 className="!text-3xl !mt-2 !mb-1">Book a 15-minute call</h2>
+                </div>
+                <div className="font-mono text-xs text-[#00776e] font-semibold">
+                  TIMEZONE: AMERICA / COSTA_RICA
+                </div>
+              </div>
+              <div className="bg-white border border-[#ccd9d9] rounded-xl overflow-hidden shadow-sm">
+                <iframe
+                  src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ne_A_zPFE3uOvIixVmfjkqeg7q7G1qy0DK1hb7DcZgrNloHeJYeoCdrRPoV_2uxPbfzscreti?gv=true"
+                  style={{ border: 0, width: '100%', height: '560px' }}
+                  title="Schedule a 15-minute call with Nicholas Kraemer"
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="max-w-3xl mx-auto space-y-6">
+              <div className="c-tag">Direct channels</div>
+              <h2 className="!text-3xl !mt-2 !mb-4">Reach Nicholas Kraemer</h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a
+                  href="mailto:nick+web@lockboxpm.com"
+                  className="bg-white border border-[#ccd9d9] hover:border-[#00776e] rounded-xl p-5 transition-colors block no-underline"
+                >
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#00776e] font-semibold">
+                    Email
+                  </div>
+                  <div className="text-lg font-bold text-[#102238] mt-1">
+                    nick+web@lockboxpm.com
+                  </div>
+                </a>
+
+                <a
+                  href="tel:+17027204750"
+                  className="bg-white border border-[#ccd9d9] hover:border-[#00776e] rounded-xl p-5 transition-colors block no-underline"
+                >
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#00776e] font-semibold">
+                    Phone (US)
+                  </div>
+                  <div className="text-lg font-bold text-[#102238] mt-1">
+                    +1 (702) 720-4750
+                  </div>
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/njkraemer/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white border border-[#ccd9d9] hover:border-[#00776e] rounded-xl p-5 transition-colors block no-underline"
+                >
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#00776e] font-semibold">
+                    LinkedIn
+                  </div>
+                  <div className="text-lg font-bold text-[#102238] mt-1">
+                    linkedin.com/in/njkraemer ↗
+                  </div>
+                </a>
+
+                <a
+                  href="https://github.com/lockboxpm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white border border-[#ccd9d9] hover:border-[#00776e] rounded-xl p-5 transition-colors block no-underline"
+                >
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#00776e] font-semibold">
+                    GitHub
+                  </div>
+                  <div className="text-lg font-bold text-[#102238] mt-1">
+                    github.com/lockboxpm ↗
+                  </div>
+                </a>
+              </div>
+
+              <div className="bg-white border border-[#ccd9d9] rounded-xl p-5 text-sm text-[#465b69]">
+                <strong className="text-[#102238] block mb-1">
+                  Lockbox Portfolio Management · Confidentiality
+                </strong>
+                Lockbox Portfolio Management is a Wyoming company led by Nicholas Kraemer. All inquiries are handled directly and confidentially; secure transfer folders are provisioned once an engagement begins.
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default CommunicatePanel;

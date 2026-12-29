@@ -1,0 +1,9 @@
+:root {
+  --ink: #102238;
+  --paper: #F1F8F7;
+  --accent-on-ink: #57E2CE;
+  --accent-on-paper: #00776E;
+  --heading: Arial, sans-serif;
+  --body: Arial, sans-serif;
+  --numbers: Menlo, monospace;
+}

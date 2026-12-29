@@ -64,7 +64,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const adminNavItems: {
     id: string;
     label: string;
-    icon: JSX.Element;
+    icon: React.ReactNode;
     badge?: string;
     onClick: () => void;
     isActive: boolean;

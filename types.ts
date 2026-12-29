@@ -1,6 +1,6 @@
 import type React from 'react';
 
-export type PanelType = 'home' | 'cv' | 'tech-consulting' | 'realestate-consulting' | 'tax' | 'communicate' | 'integrations' | 'clients' | 'intake' | 'store' | 'retreats' | 'lending' | 'profile' | 'myprojects' | 'mypurchases' | 'admin';
+export type PanelType = 'home' | 'services' | 'portfolio' | 'professor' | 'notes' | 'cv' | 'tech-consulting' | 'realestate-consulting' | 'tax' | 'communicate' | 'integrations' | 'clients' | 'intake' | 'store' | 'retreats' | 'lending' | 'profile' | 'myprojects' | 'mypurchases' | 'admin';
 
 export interface Panel {
     id: PanelType;

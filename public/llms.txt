@@ -1,6 +1,14 @@
-# Lockbox Portfolio Management (LockboxPM)
+# Lockbox Portfolio Management
 
-> Financial automation systems, property management accounting, trust reconciliation, tax strategy, and AI workflow engineering by Puma Malas, Inc.
+> Lockbox Portfolio Management is a Wyoming company led by Nicholas "The Professor" Kraemer. We help business owners improve financial reporting, streamline day-to-day operations, and automate recurring work across the United States and Costa Rica.
 
-## Website
-- [Home](https://lockboxpm.com/)
+## Core Pages
+- [Overview](https://lockboxpm.com/)
+- [Services](https://lockboxpm.com/services)
+- [Operating Ventures](https://lockboxpm.com/portfolio)
+- [Nicholas Kraemer — The Professor](https://lockboxpm.com/professor)
+- [Professional CV](https://lockboxpm.com/cv)
+- [The Professor's Notes](https://lockboxpm.com/notes)
+- [Clients & Partners](https://lockboxpm.com/clients)
+- [Start a Project (Guided Intake)](https://lockboxpm.com/intake)
+- [Contact & Discovery Call](https://lockboxpm.com/contact)

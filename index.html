@@ -3,101 +3,35 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/favicon-64.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate icon" type="image/png" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lockbox Portfolio Management (LockboxPM) – Financial Systems & AI Automation Consulting – Nicholas Kraemer</title>
+  <title>Lockbox Portfolio Management</title>
   <meta name="description"
-    content="Financial consulting, tax strategy, and AI/agentic workflow design for medium and enterprise businesses by Nicholas Kraemer." />
+    content="Lockbox Portfolio Management helps business owners understand their numbers, improve day-to-day operations and automate repetitive work. Led by Nicholas Kraemer." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Inter:wght@300;400;600;800&display=swap"
-    rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-    }
 
-    .font-mono {
-      font-family: 'Fira Code', monospace;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: rgba(30, 41, 59, 0.5);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #475569;
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3b82f6;
-    }
-
-    /* Animations */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-in {
-      animation: fadeIn 0.4s ease-out forwards;
-    }
-
-    @keyframes pulse-glow {
-
-      0%,
-      100% {
-        box-shadow: 0 0 5px rgba(59, 130, 246, 0.2);
-      }
-
-      50% {
-        box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
-      }
-    }
-
-    .animate-pulse-glow {
-      animation: pulse-glow 2s infinite;
-    }
-
-    /* Glass Utility */
-    .glass-panel {
-      background: rgba(30, 41, 59, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-      border-radius: 12px;
-    }
-  </style>
-
-  <link rel="stylesheet" href="/index.css">
   <link rel="canonical" href="https://lockboxpm.com/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Lockbox Portfolio Management (LockboxPM)" />
-  <meta property="og:title" content="Lockbox Portfolio Management (LockboxPM)" />
-  <meta property="og:description" content="Financial automation systems, property management accounting, trust reconciliation, tax strategy, and AI workflow engineering by Puma Malas, Inc." />
+  <meta property="og:site_name" content="Lockbox Portfolio Management" />
+  <meta property="og:title" content="Lockbox Portfolio Management" />
+  <meta property="og:description"
+    content="Financial systems, business operations, and AI automation with Nicholas Kraemer. A Wyoming company." />
   <meta property="og:url" content="https://lockboxpm.com/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lockboxpm.com/#organization","name":"Lockbox Portfolio Management (LockboxPM)","url":"https://lockboxpm.com","description":"Financial automation systems, property management accounting, trust reconciliation, tax strategy, and AI workflow engineering by Puma Malas, Inc."},{"@type":"WebSite","@id":"https://lockboxpm.com/#website","url":"https://lockboxpm.com","name":"Lockbox Portfolio Management (LockboxPM)","publisher":{"@id":"https://lockboxpm.com/#organization"}}]}</script>
+  <meta property="og:image" content="https://lockboxpm.com/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lockbox Portfolio Management" />
+  <meta name="twitter:description"
+    content="Financial systems, business operations, and AI automation with Nicholas Kraemer." />
+  <meta name="twitter:image" content="https://lockboxpm.com/social-card.png" />
+  <meta name="theme-color" content="#06182c" />
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lockboxpm.com/#organization","name":"Lockbox Portfolio Management","url":"https://lockboxpm.com","logo":"https://lockboxpm.com/brand/logo-on-light.png","description":"Lockbox Portfolio Management helps business owners improve financial reporting, connect their software, and automate recurring work. A Wyoming company led by Nicholas Kraemer.","founder":{"@type":"Person","name":"Nicholas Kraemer","jobTitle":"Principal & Business Engineer","url":"https://lockboxpm.com/cv"}},{"@type":"WebSite","@id":"https://lockboxpm.com/#website","url":"https://lockboxpm.com","name":"Lockbox Portfolio Management","publisher":{"@id":"https://lockboxpm.com/#organization"}}]}</script>
 </head>
 
-<body class="bg-slate-950 text-slate-300 antialiased overflow-hidden">
+<body class="antialiased">
   <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
 </body>

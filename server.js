@@ -27,7 +27,8 @@ import nodemailer from 'nodemailer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
 
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '10mb' }));
@@ -323,7 +324,7 @@ ${formattedMessages}
 Sent automatically 3 minutes after last message.`,
             html: `
                 <div style="font-family: 'Helvetica', 'Arial', sans-serif; max-width: 700px; margin: 0 auto; background: #f8fafc;">
-                    <div style="background: linear-gradient(135deg, #0891b2, #1e40af); padding: 24px; text-align: center;">
+                    <div style="background: #06182c; padding: 24px; text-align: center;">
                         <h1 style="color: white; margin: 0; font-size: 24px;">🔔 New Chat Lead</h1>
                     </div>
                     
@@ -414,7 +415,7 @@ app.post('/api/send-intake-summary', async (req, res) => {
             subject: `Your Strategy Playbook - ${company}`,
             html: `
                 <div style="font-family: 'Helvetica', sans-serif; color: #333; max-width: 700px; margin: 0 auto;">
-                    <div style="background: linear-gradient(135deg, #0891b2, #1e40af); padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
+                    <div style="background: #06182c; padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
                         <h1 style="color: white; margin: 0;">Lockbox Portfolio Management</h1>
                         <p style="color: #e0f2fe; margin: 10px 0 0;">Financial Systems & AI Automation Consulting</p>
                     </div>
@@ -426,11 +427,11 @@ app.post('/api/send-intake-summary', async (req, res) => {
                         </div>
                         <p><strong>Ready to get started?</strong></p>
                         <p>
-                            <a href="https://lockboxpm.com/communicate" style="display: inline-block; background: #0891b2; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Schedule a Call</a>
+                            <a href="https://lockboxpm.com/contact" style="display: inline-block; background: #57e2ce; color: #06182c; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Schedule a Call</a>
                         </p>
                         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
                         <p style="font-size: 12px; color: #64748b;">
-                            Nicholas Kraemer | Financial Systems Engineer<br>
+                            Nicholas Kraemer | Financial systems &amp; operations | Lockbox Portfolio Management<br>
                             Email: nick@lockboxpm.com | Phone: 702-720-4750<br>
                             www.lockboxpm.com
                         </p>
@@ -534,7 +535,7 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
     console.log(`🚀 LockboxPM server running on port ${PORT}`);
     console.log(`   GEMINI_API_KEY: ${process.env.GEMINI_API_KEY ? '✓ Set (server-only)' : '✗ Missing'}`);
     console.log(`   PRINTFUL_API_KEY: ${process.env.PRINTFUL_API_KEY ? '✓ Set' : '✗ Missing'}`);
