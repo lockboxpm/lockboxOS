@@ -31,6 +31,27 @@ const IntakePanel: React.FC<IntakePanelProps> = ({ setActivePanel }) => {
   const [generationError, setGenerationError] = useState<string | null>(null);
   const [emailSent, setEmailSent] = useState(false);
   const [sendingEmail, setSendingEmail] = useState(false);
+  const [fortressOrigin, setFortressOrigin] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('lockbox_fortress_brief');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        sessionStorage.removeItem('lockbox_fortress_brief');
+        setFortressOrigin(parsed.chamber || 'Mountain Fortress Diagnostic');
+        setFormData((prev) => ({
+          ...prev,
+          problem:
+            prev.problem ||
+            `${parsed.diagnostic || ''}${parsed.question ? `\nKey question: ${parsed.question}` : ''}`.trim(),
+          tools: prev.tools || parsed.tools || '',
+        }));
+      }
+    } catch {
+      // ignore invalid session payload
+    }
+  }, []);
 
   useEffect(() => {
     if (user) {
@@ -323,6 +344,25 @@ const IntakePanel: React.FC<IntakePanelProps> = ({ setActivePanel }) => {
             </div>
 
             {/* Step Indicator */}
+            {fortressOrigin && (
+              <div className="mb-6 bg-[#06182c] text-white border border-[#57e2ce]/40 rounded-xl p-4 flex items-center justify-between gap-3 text-sm">
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#57e2ce] font-bold block">
+                    Loaded from {fortressOrigin}
+                  </span>
+                  <span>
+                    Your diagnostic metrics and connected systems have been pre-filled into Section 02.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFortressOrigin(null)}
+                  className="text-xs font-mono text-[#cedce5] hover:text-white"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
               {stepsMeta.map((s) => {
                 const isCurrent =

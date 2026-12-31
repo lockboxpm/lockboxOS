@@ -5,9 +5,9 @@ import {
   CONSTANT_SERVICES,
   FINSTACK_SOLUTIONS,
   PRACTICE_SOLUTIONS,
-  PROFESSOR_NOTES,
   ConstantCtaBand,
 } from './ConstantData';
+import MountainFortressNotes from './MountainFortressNotes';
 
 interface ConstantHomePageProps {
   onNavigate: (panel: PanelType, subIndex?: number) => void;
@@ -345,28 +345,27 @@ const ConstantHomePage: React.FC<ConstantHomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* From the Notebook */}
+      {/* From the Notebook — Interactive Mountain Fortress CRM & Question Harness */}
       <section className="c-block">
         <div className="c-wrap">
-          <div className="c-tag">From the notebook</div>
-          <h2>The Professor’s Notes</h2>
-          {PROFESSOR_NOTES.map((note, idx) => (
-            <details key={note.title} className="c-details" open={idx === 0}>
-              <summary>{note.title}</summary>
-              <p>{note.scenario}</p>
-              <p className="c-math">{note.formula}</p>
-              <p>{note.takeaway}</p>
-            </details>
-          ))}
-          <div className="mt-4">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="c-tag">The Professor’s Notes · Diagnostic Harness</div>
+              <h2 className="!mb-2">Step through the Mountain Fortress</h2>
+              <p className="c-copy !m-0">
+                Structured like a live CRM &amp; operating harness: open any gateway, watchtower window, operations door, automation portal or [π] trust vault to test your own numbers and answer where cash or work gets stuck.
+              </p>
+            </div>
             <a
               href="/notes"
               onClick={(e) => go(e, 'notes')}
-              className="c-link"
+              className="c-btn c-btn-dark text-sm"
             >
-              Visit the notebook
+              Open full Fortress &amp; live Q&amp;A →
             </a>
           </div>
+
+          <MountainFortressNotes onNavigate={(panel) => onNavigate(panel)} compact={true} />
         </div>
       </section>
 
