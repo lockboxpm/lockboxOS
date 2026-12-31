@@ -1,14 +1,27 @@
-# Lockbox Portfolio Management
+# Lockbox Portfolio Management (A Series of FinStack Systems LLC)
 
-> Lockbox Portfolio Management is a Wyoming company led by Nicholas "The Professor" Kraemer. We help business owners improve financial reporting, streamline day-to-day operations, and automate recurring work across the United States and Costa Rica.
+> Lockbox Portfolio Management operates as a distinct series of FinStack Systems LLC (https://finstacksystems.com), a Wyoming Series LLC led by Nicholas "The Professor" Kraemer. We deliver fractional CFO/COO/CTO leadership, 3-way trust/IOLTA reconciliation, US & expat tax preparation (active IRS PTIN), real estate & construction consulting (CA Gen B #B382267), private capital structuring, and Playwright/AI workflow automation across 90+ platforms in the United States and Costa Rica.
 
-## Core Pages
+## FinStack Systems LLC Sister Platforms
+- [FinStack Systems](https://finstacksystems.com/) — Master Wyoming Series LLC & financial software platform suite
+- [VerityLedger](https://finstacksystems.com/#products) — Enterprise AI bank & 3-way trust reconciliation ERP for property managers and law firms
+- [ExpatTax Pro](https://expattax.pro/) — Cross-border U.S. tax filing, FEIE, FBAR & FATCA compliance
+- [ElderlyTax Pro](https://elderlytax.pro/) — Senior-focused tax preparation & caregiver workflows
+- [Lend Architect](https://lendarchitect.com/) — Private capital structuring & qualified investor portal
+
+## Core Pages on LockboxPM.com
 - [Overview](https://lockboxpm.com/)
-- [Services](https://lockboxpm.com/services)
-- [Operating Ventures](https://lockboxpm.com/portfolio)
-- [Nicholas Kraemer — The Professor](https://lockboxpm.com/professor)
-- [Professional CV](https://lockboxpm.com/cv)
-- [The Professor's Notes](https://lockboxpm.com/notes)
+- [Services & Pricing](https://lockboxpm.com/services)
+- [Technical & Fractional CFO Packages](https://lockboxpm.com/consulting)
+- [Accounting, Expat Tax & Audit Prep](https://lockboxpm.com/accounting)
+- [Real Estate & Construction Advisory](https://lockboxpm.com/real-estate)
+- [90+ Enterprise & Open-Source Integrations](https://lockboxpm.com/integrations)
+- [US & Costa Rica Private Capital Advisory](https://lockboxpm.com/lending)
+- [Costa Rica Executive Working Retreats](https://lockboxpm.com/retreats)
+- [FinStack Portfolio & Operating Ventures](https://lockboxpm.com/portfolio)
 - [Clients & Partners](https://lockboxpm.com/clients)
+- [Nicholas Kraemer — The Professor](https://lockboxpm.com/professor)
+- [Professional CV & PDF Dossier](https://lockboxpm.com/cv)
+- [The Professor's Notes](https://lockboxpm.com/notes)
 - [Start a Project (Guided Intake)](https://lockboxpm.com/intake)
-- [Contact & Discovery Call](https://lockboxpm.com/contact)
+- [Contact & Discovery Calendar](https://lockboxpm.com/contact)

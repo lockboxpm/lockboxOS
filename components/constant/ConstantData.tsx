@@ -9,6 +9,7 @@ export const ICON_PATHS = {
   pin: 'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
   layers: 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
   flow: 'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4H5v4m7-4h7v4',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
 } as const;
 
 export type ConstantIconKey = keyof typeof ICON_PATHS;
@@ -37,6 +38,7 @@ export interface ConstantServiceItem {
   icon: ConstantIconKey;
   title: string;
   summary: string;
+  systems: string;
   howItWorks: string;
   deliverables: string;
   specialistPanel: PanelType;
@@ -46,36 +48,198 @@ export interface ConstantServiceItem {
 export const CONSTANT_SERVICES: ConstantServiceItem[] = [
   {
     icon: 'chart',
-    title: 'Financial systems',
+    title: 'Financial systems & CFO oversight',
     summary:
-      'See where cash is tied up. Connect bookkeeping, forecasts and management reports to the decisions you make each month.',
+      'See where cash is tied up. Connect bookkeeping repair, 3-way trust/IOLTA reconciliation, tax readiness and fractional CFO/Controller oversight to monthly decisions.',
+    systems: 'QuickBooks · Xero · SAP · NetSuite · Kyriba · Adaptive Insights · AppFolio · Yardi',
     howItWorks:
-      'Start with the last month you closed. Trace an invoice from the source system to the ledger, reconcile discrepancies and build a cash forecast that shows when payments are due.',
-    deliverables: 'A monthly close checklist, a rolling cash forecast and a management report.',
+      'Start with the last month you closed. Trace transactions from source sub-ledgers to bank statements, clean historical discrepancies, verify DRE / State Bar / IRS audit readiness, and establish a rolling 13-week cash forecast.',
+    deliverables:
+      'A reconciled ledger & chart-of-accounts repair plan, monthly close & 3-way trust checklist, rolling cash forecast, and executive P&L reporting.',
     specialistPanel: 'tax',
-    specialistLabel: 'View accounting & tax details',
+    specialistLabel: 'View accounting, tax & audit packages',
   },
   {
     icon: 'layers',
-    title: 'Business operations',
+    title: 'Business & property operations',
     summary:
-      'Follow a job from quote to payment. Find slow approvals, missed handoffs and work that depends on one person.',
+      'Follow a job or lease from quote to payment. Eliminate slow approvals, missed handoffs and single-person bottlenecks across property, construction and service teams.',
+    systems: 'AppFolio · Yardi · Buildium · RealPage · ServiceTitan · Buildertrend · Clio · Merlin PM',
     howItWorks:
-      'Map one recurring job with the team that does it. Set an owner for each decision, define when a delay needs attention and test the revised process on a live job.',
-    deliverables: 'A process map, a list of responsibilities and a weekly operating review.',
+      'Map one recurring operational cycle with the team running it—work orders, owner distributions, construction draws or legal intake. Assign clear ownership, instrument SLA thresholds and validate on live operations.',
+    deliverables:
+      'An end-to-end operational process map, role accountability matrix, exception dashboard and weekly operating cadence.',
     specialistPanel: 'realestate-consulting',
-    specialistLabel: 'View property & field operations',
+    specialistLabel: 'View real estate & construction advisory',
   },
   {
     icon: 'flow',
-    title: 'AI & automation',
+    title: 'AI, browser automation & integrations',
     summary:
-      'Connect the tools your team uses. Automate repeat data entry and route exceptions to someone who can resolve them.',
+      'Connect closed-API platforms and open-source infrastructure. Automate repeat data entry with Playwright and agentic workflows while routing exceptions to human review.',
+    systems: 'Playwright · Python · n8n · Temporal · ERPNext · Odoo · PostgreSQL · Gemini / Claude / OpenAI',
     howItWorks:
-      'Choose a repetitive task with a clear success measure. Test the integration against past examples, define what needs human approval and document how to recover from a failed run.',
-    deliverables: 'A working integration, an exception queue and a handover guide.',
-    specialistPanel: 'tech-consulting',
-    specialistLabel: 'View systems & automation catalog',
+      'Select a high-volume workflow with a measurable error or labor cost. Build deterministic API or headless-browser bridges, test against historical edge cases, enforce human-in-the-loop approvals and document recovery runbooks.',
+    deliverables:
+      'A containerized integration or agentic pipeline across 90+ supported platforms, an exception queue and full handover documentation.',
+    specialistPanel: 'integrations',
+    specialistLabel: 'Explore 90+ enterprise & open-source integrations',
+  },
+];
+
+export interface FinStackSolution {
+  badge: string;
+  status: 'LIVE' | 'EARLY ACCESS' | 'PARTNER PORTAL';
+  name: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  url: string;
+  ctaLabel: string;
+  isInternal?: boolean;
+}
+
+export const FINSTACK_SOLUTIONS: FinStackSolution[] = [
+  {
+    badge: 'Parent Platform · Wyoming Series LLC',
+    status: 'LIVE',
+    name: 'FinStack Systems',
+    subtitle: 'Precision software for complex operators',
+    description:
+      'The master Wyoming Series LLC behind Lockbox Portfolio Management—engineering institutional trust accounting, tax compliance, and operational workflow platforms.',
+    highlights: [
+      'Series-isolated financial & compliance software architecture',
+      'Built for property managers, law firms, tax practices & cross-border operators',
+      'Audit-ready discipline combining human oversight with deterministic automation',
+    ],
+    url: 'https://finstacksystems.com',
+    ctaLabel: 'Visit FinStackSystems.com ↗',
+  },
+  {
+    badge: 'Enterprise AI Reconciliation & ERP',
+    status: 'EARLY ACCESS',
+    name: 'VerityLedger',
+    subtitle: 'High-volume bank & 3-way trust reconciliation engine',
+    description:
+      'AI-enhanced ERP and reconciliation platform engineered for scaled property management groups and law firms managing thousands of trust/IOLTA accounts and millions of transactions.',
+    highlights: [
+      'Automated 3-way trust & IOLTA reconciliation for DRE and State Bar compliance',
+      'Mass-scale bulk journal entries, exception triage & collections workflows',
+      'Agentic CFO diagnostics, liquidity stress testing & audit-trail exports',
+    ],
+    url: 'mailto:hello@finstacksystems.com?subject=VerityLedger%20Early%20Access',
+    ctaLabel: 'Request VerityLedger early access ↗',
+  },
+  {
+    badge: 'Cross-Border U.S. Tax Platform',
+    status: 'LIVE',
+    name: 'ExpatTax Pro',
+    subtitle: 'U.S. tax filing & compliance for expats and global founders',
+    description:
+      'White-glove U.S. tax preparation, Foreign Earned Income Exclusion (FEIE), Foreign Tax Credit strategy, and FBAR/FATCA reporting for Americans and remote operators abroad.',
+    highlights: [
+      'Personal 1040, complex expat (> $200k foreign assets) & multi-entity filings',
+      'FBAR, FATCA & cross-border LLC / S-Corp / C-Corp structuring',
+      'IRS PTIN-backed preparation with structured document intake',
+    ],
+    url: 'https://expattax.pro',
+    ctaLabel: 'Visit ExpatTax.pro ↗',
+  },
+  {
+    badge: 'Senior & Caregiver Tax Advisory',
+    status: 'LIVE',
+    name: 'ElderlyTax Pro',
+    subtitle: 'Dedicated tax filing & retirement-income coordination',
+    description:
+      'Clear, dependable tax preparation and credit-recovery workflows purpose-built for seniors, retirees, and supporting family caregivers.',
+    highlights: [
+      'Senior-focused 1040 filing, pension/RMD & Social Security coordination',
+      'Caregiver-friendly document collection & 3-year prior-return rebate reviews',
+      'Plain-language guidance and audit-defensible recordkeeping',
+    ],
+    url: 'https://elderlytax.pro',
+    ctaLabel: 'Visit ElderlyTax.pro ↗',
+  },
+  {
+    badge: 'Private Capital & Investor Relations',
+    status: 'PARTNER PORTAL',
+    name: 'Lend Architect',
+    subtitle: 'Asset-backed debt structuring & qualified investor portal',
+    description:
+      'Strategic Wyoming partner supporting non-bank commercial real estate & bridge debt structuring alongside private equity and qualified investor inquiries for FinStack Systems series.',
+    highlights: [
+      'US commercial & bridge financing prep (7.5%–12% indicative, up to 75%–85% LTV)',
+      'Costa Rica 1st-lien asset-backed private capital structuring',
+      'Dedicated portal for qualified investors & FinStack series partnerships',
+    ],
+    url: 'https://lendarchitect.com',
+    ctaLabel: 'Visit LendArchitect.com ↗',
+  },
+];
+
+export interface PracticeSolutionCard {
+  tag: string;
+  title: string;
+  pricingHint: string;
+  description: string;
+  panel: PanelType;
+  cta: string;
+}
+
+export const PRACTICE_SOLUTIONS: PracticeSolutionCard[] = [
+  {
+    tag: 'Advisory & Engineering',
+    title: 'Fractional CFO, Controller & Technical Consulting',
+    pricingHint: 'From $5,000/yr annual review · $3,000–$5,000/mo retainers · GTM to Executive tiers',
+    description:
+      'Ongoing financial leadership, AI insights dashboards, law-firm IOLTA trust audit prep ($2,500), custom software/AI quotes, and flexible staffing from $15+/hr global ops to direct executive advisory.',
+    panel: 'tech-consulting',
+    cta: 'View packages & engagement rates →',
+  },
+  {
+    tag: 'Tax, Bookkeeping & Audits',
+    title: 'Accounting, Expat Tax, Audit Defense & Credit Strategy',
+    pricingHint: '1040 from $800 · Corp/LLC $2,500+ · Bookkeeping repair from $1,000 · PTIN holder',
+    description:
+      'US & expat tax filings, 3-year prior rebate reviews ($0 if rebate < $250), bookkeeping cleanups (<$1M to $10M+), IRS & CA DRE audit defense, and certified 3-bureau credit/debt analysis.',
+    panel: 'tax',
+    cta: 'Browse fixed-fee accounting & tax services →',
+  },
+  {
+    tag: 'Property & Construction',
+    title: 'Real Estate Operations & General Contracting Advisory',
+    pricingHint: 'CA Gen B #B382267 · Retired CA RE Broker #01887570 · US & Costa Rica',
+    description:
+      'Commercial & multifamily due diligence, 1031 exchange strategy, development pro-formas, construction feasibility, GC oversight, and Latin America / Asia building-materials import logistics.',
+    panel: 'realestate-consulting',
+    cta: 'Explore real estate & construction →',
+  },
+  {
+    tag: '90+ Connected Platforms',
+    title: 'Enterprise & Open-Source Systems Integrations',
+    pricingHint: 'ERPNext · Odoo · SAP · NetSuite · AppFolio · Yardi · n8n · Playwright · Clio',
+    description:
+      'Self-hostable open-source stacks and commercial ERP/CRM/property bridges—unifying data pipelines, headless browser automations, and self-hosted AI agents without vendor lock-in.',
+    panel: 'integrations',
+    cta: 'Inspect full 10-category systems matrix →',
+  },
+  {
+    tag: 'US & Costa Rica Capital',
+    title: 'Private Lending & Debt Packaging Advisory',
+    pricingHint: 'US Bridge/CRE (7.5%–12% APR) · Costa Rica 1st-Lien Titled Assets (10%–14%)',
+    description:
+      'Financial modeling, asset dossiers, and lender-ready deal structuring with independent private capital partners across the United States and Costa Rica.',
+    panel: 'lending',
+    cta: 'Review terms & submit capital inquiry →',
+  },
+  {
+    tag: 'Ojochal, Costa Rica',
+    title: 'Executive Working Retreats at Puma Mala',
+    pricingHint: '$15,000 (3-day) · $35,000 (5-day) · Custom 7+ day immersions',
+    description:
+      'Starlink-equipped jungle & oceanfront boardroom sprints at Puma Mala and Costa Tortuga—combining operational workflow repair, financial restructuring, and executive recovery.',
+    panel: 'retreats',
+    cta: 'Explore Costa Rica leadership retreats →',
   },
 ];
 
@@ -127,7 +291,12 @@ export const ConstantCtaBand: React.FC<{
 }> = ({ onNavigate, heading = 'What needs fixing?' }) => (
   <section className="c-block c-night">
     <div className="c-wrap c-row" style={{ flexWrap: 'wrap' }}>
-      <h2 style={{ margin: 0 }}>{heading}</h2>
+      <div>
+        <div className="c-tag" style={{ marginBottom: '10px' }}>
+          Lockbox Portfolio Management · A FinStack Systems Series
+        </div>
+        <h2 style={{ margin: 0 }}>{heading}</h2>
+      </div>
       <div className="flex flex-wrap items-center gap-4">
         <a
           href="/intake"
