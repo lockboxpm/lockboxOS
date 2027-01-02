@@ -4,6 +4,7 @@ import { useData } from '../../contexts/DataContext';
 import { SERVICES } from '../../constants';
 import AuthModal from '../AuthModal';
 import { generateAiText } from '../../services/ai';
+import { trackConversion } from '../../services/analytics';
 
 interface IntakePanelProps {
   setActivePanel: (panel: PanelType) => void;
@@ -34,6 +35,7 @@ const IntakePanel: React.FC<IntakePanelProps> = ({ setActivePanel }) => {
   const [fortressOrigin, setFortressOrigin] = useState<string | null>(null);
 
   useEffect(() => {
+    trackConversion('project_intake_start', { entry_panel: 'intake' });
     try {
       const raw = sessionStorage.getItem('lockbox_fortress_brief');
       if (raw) {
@@ -181,6 +183,7 @@ const IntakePanel: React.FC<IntakePanelProps> = ({ setActivePanel }) => {
         });
       }
 
+      trackConversion('project_intake_complete', { has_attachment: Boolean(file), from_fortress: Boolean(fortressOrigin) });
       setStep('result');
     } catch (error) {
       console.error('Generation failed', error);

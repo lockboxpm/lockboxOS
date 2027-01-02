@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { PanelType } from '../../types';
 import { generateAiText } from '../../services/ai';
+import { trackConversion } from '../../services/analytics';
 
 export type OpeningKind = 'gateway' | 'window' | 'door' | 'portal' | 'vault';
 
@@ -278,6 +279,7 @@ const MountainFortressNotes: React.FC<MountainFortressNotesProps> = ({
     activeChamber.questions[questionIdx] || activeChamber.questions[0];
 
   const selectChamber = (id: OpeningKind) => {
+    trackConversion('fortress_chamber_selected', { chamber_id: id });
     setActiveId(id);
     setQuestionIdx(0);
     setAiAnswer(null);

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { trackConversion } from '../../services/analytics';
 import type { PanelType } from '../../types';
 
 interface CommunicatePanelProps {
@@ -64,7 +65,7 @@ const CommunicatePanel: React.FC<CommunicatePanelProps> = ({ onNavigate }) => {
               <div className="inline-flex rounded-lg border border-[#ccd9d9] bg-[#f1f8f7] p-1 gap-1">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('schedule')}
+                  onClick={() => { setActiveTab('schedule'); trackConversion('discovery_contact_tab', { contact_mode: 'schedule_15m' }); }}
                   className={`px-4 py-2 rounded-md text-sm font-bold transition-colors ${
                     activeTab === 'schedule'
                       ? 'bg-[#102238] text-white'
@@ -75,7 +76,7 @@ const CommunicatePanel: React.FC<CommunicatePanelProps> = ({ onNavigate }) => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('direct')}
+                  onClick={() => { setActiveTab('direct'); trackConversion('discovery_contact_tab', { contact_mode: 'direct_channels' }); }}
                   className={`px-4 py-2 rounded-md text-sm font-bold transition-colors ${
                     activeTab === 'direct'
                       ? 'bg-[#102238] text-white'

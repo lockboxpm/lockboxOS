@@ -26,6 +26,7 @@ import AuthModal from './components/AuthModal';
 import FloatingCart from './components/FloatingCart';
 import { DataProvider } from './contexts/DataContext';
 import { CartProvider } from './contexts/CartContext';
+import { trackPageView } from './services/analytics';
 
 const URL_TO_PANEL: Record<string, PanelType> = {
   '': 'home',
@@ -244,7 +245,10 @@ const AppContent: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    document.title = PAGE_TITLES[activePanel] || 'Lockbox Portfolio Management';
+    const title = PAGE_TITLES[activePanel] || 'Lockbox Portfolio Management';
+    document.title = title;
+    const slug = PANEL_TO_URL[activePanel] ?? '';
+    trackPageView(slug ? `/${slug}` : '/', title);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [activePanel]);
 

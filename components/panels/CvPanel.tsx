@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { trackConversion } from '../../services/analytics';
 import { openCvInfographicPrintWindow } from '../../services/cvPdfGenerator';
 import { useData } from '../../contexts/DataContext';
 import type { PanelType } from '../../types';
@@ -47,6 +48,7 @@ const CvPanel: React.FC<CvPanelProps> = ({ onNavigate }) => {
   const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const handleDownloadPdf = () => {
+    trackConversion('cv_pdf_download', { format: 'print_pdf' });
     openCvInfographicPrintWindow({ theme: 'light' });
   };
 
@@ -63,6 +65,7 @@ const CvPanel: React.FC<CvPanelProps> = ({ onNavigate }) => {
         body: JSON.stringify({ email: emailInput }),
       });
       if (!response.ok) throw new Error('Failed to send email');
+      trackConversion('cv_email_sent', { delivery: 'api_send_cv' });
       setEmailStatus('sent');
       setTimeout(() => {
         setShowEmailModal(false);
